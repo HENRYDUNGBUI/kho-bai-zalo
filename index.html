@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kho bài Zalo</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kho bài Zalo">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#5B4FE9">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#F4F5FB;--card:#fff;--ink:#1D2140;--muted:#6B7094;--faint:#9A9EBB;--line:#E7E8F3;--pri:#5B4FE9;--pri2:#7C6CF6;--prisoft:#EEECFE;--ok:#16A34A;--oksoft:#E7F7EE;--warn:#D97706;--warnsoft:#FDF3E3;--bad:#DC2626;--badsoft:#FDECEC;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 6px 16px rgba(91,79,233,.3)}
+h1{font-size:19px;margin:0;line-height:1.2}
+.sub{color:var(--muted);font-size:13px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(29,33,64,.05),0 4px 18px rgba(29,33,64,.05);padding:16px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{display:flex;align-items:center;gap:10px;padding:12px}
+.dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.dot svg{width:18px;height:18px}
+.stat b{display:block;font-size:18px;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.mac{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:0 2px 12px}
+.mac i{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block}
+.mac i.on{background:var(--ok)}
+.list{display:grid;gap:10px}
+.post{display:flex;gap:12px;padding:12px;align-items:flex-start}
+.th{width:64px;height:64px;border-radius:12px;background:var(--prisoft);flex:none;object-fit:cover;display:grid;place-items:center;color:var(--pri);font-weight:700}
+.pm{flex:1;min-width:0}
+.pt{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.px{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--prisoft);color:var(--pri);font-weight:600}
+.tag.ok{background:var(--oksoft);color:var(--ok)}.tag.wait{background:var(--warnsoft);color:var(--warn)}
+.del{color:var(--faint);padding:6px;margin:-6px -4px 0 0}
+.del svg{width:18px;height:18px}
+.empty{text-align:center;color:var(--muted);padding:28px 16px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:700;padding:14px 26px;border-radius:99px;box-shadow:0 10px 24px rgba(91,79,233,.35);display:flex;gap:8px;align-items:center}
+.fab svg{width:18px;height:18px}
+.btn{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-weight:700;padding:13px 18px;border-radius:12px;width:100%}
+.btn:disabled{opacity:.5}
+.btn2{background:var(--prisoft);color:var(--pri);font-weight:600;padding:11px 14px;border-radius:12px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+input.t,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;outline:none}
+input.t:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--prisoft)}
+textarea{min-height:150px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.cell{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--prisoft)}
+.cell img,.cell video{width:100%;height:100%;object-fit:cover;display:block}
+.cell .n{position:absolute;left:6px;top:6px;background:rgba(29,33,64,.7);color:#fff;font-size:12px;font-weight:700;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.cell .ctl{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}
+.cell .ctl button{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-weight:700;color:var(--ink)}
+.cell .vid{position:absolute;left:6px;bottom:6px;background:rgba(29,33,64,.7);color:#fff;font-size:11px;border-radius:6px;padding:1px 6px}
+.add{border:2px dashed #CFCBF8;border-radius:12px;aspect-ratio:1;display:grid;place-items:center;color:var(--pri);font-weight:600;font-size:13px;text-align:center}
+.sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:5;display:none}
+.sheet.on{display:block}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.top button{color:var(--pri);font-weight:600;padding:6px 0}
+.prog{height:8px;background:var(--prisoft);border-radius:99px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pri2));transition:width .2s}
+.msg{font-size:13px;margin-top:8px;color:var(--muted)}
+.err{color:var(--bad)}
+.pin{max-width:340px;margin:12vh auto 0;text-align:center}
+.pin input{text-align:center;font-size:24px;letter-spacing:8px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:9;display:none;max-width:90vw}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+
+<!-- Đăng nhập -->
+<div id="vLogin" class="wrap" style="display:none">
+  <div class="pin card">
+    <div class="logo" style="margin:0 auto 12px">Z</div>
+    <h1>Kho bài Zalo</h1>
+    <div class="sub" style="margin-bottom:16px">Nhập mã PIN như trên app Mac</div>
+    <input id="pin" class="t" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••">
+    <button id="bLogin" class="btn" style="margin-top:12px">Vào kho</button>
+    <div id="loginMsg" class="msg"></div>
+  </div>
+</div>
+
+<!-- Danh sách -->
+<div id="vList" class="wrap" style="display:none">
+  <header>
+    <div class="logo">Z</div>
+    <div style="flex:1"><h1>Kho bài Zalo</h1><div class="sub">Up bài mọi lúc, Mac mở lên tự nhận</div></div>
+    <button id="bRefresh" class="btn2" aria-label="Tải lại">↻</button>
+  </header>
+  <div class="stats">
+    <div class="card stat"><div class="dot" style="background:var(--prisoft);color:var(--pri)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg></div><div><b id="sAll">0</b><span>Bài trong kho</span></div></div>
+    <div class="card stat"><div class="dot" style="background:var(--warnsoft);color:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b id="sWait">0</b><span>Chờ Mac nhận</span></div></div>
+  </div>
+  <div class="mac"><i id="macDot"></i><span id="macTxt">Chưa thấy Mac kết nối</span></div>
+  <div id="list" class="list"></div>
+</div>
+<button id="bNew" class="fab" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>Bài mới</button>
+
+<!-- Soạn bài -->
+<div id="vNew" class="sheet">
+  <div class="wrap">
+    <div class="top"><button id="bClose">‹ Kho bài</button><b>Bài mới</b><span style="width:60px"></span></div>
+    <div class="card">
+      <label class="f" for="title" style="margin-top:0">Tên bài (để anh dễ tìm)</label>
+      <input id="title" class="t" placeholder="Ví dụ: Rạch Chiếc – view sông">
+      <label class="f" for="body">Nội dung đăng</label>
+      <textarea id="body" placeholder="Dán nội dung bài đăng…"></textarea>
+      <label class="f">Ảnh / video <span id="cnt" style="font-weight:400"></span></label>
+      <div class="sub">Thứ tự trên đây là thứ tự đăng. Bấm ‹ › để đổi chỗ.</div>
+      <div id="grid" class="grid"></div>
+      <input id="file" type="file" accept="image/*,video/*" multiple style="display:none">
+    </div>
+    <div style="margin-top:14px">
+      <button id="bUp" class="btn">Lưu vào kho</button>
+      <div class="prog" id="prog" style="display:none"><i id="progBar"></i></div>
+      <div id="upMsg" class="msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'https://tpokwjxfbpfmuhkjciwj.supabase.co/functions/v1/zalo-kho';
+const KEY = 'sb_publishable_rSh_7i9DOSu0sQ7oM2fAKQ_V51RlPIl';
+const $ = (id) => document.getElementById(id);
+let token = localStorage.getItem('zk_token') || '';
+let files = []; // {file, url}
+let busy = false;
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function toast(t, ms = 2600) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => (e.style.display = 'none'), ms); }
+async function call(action, data = {}) {
+  const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json', apikey: KEY, authorization: 'Bearer ' + KEY }, body: JSON.stringify({ action, token, ...data }) });
+  const j = await r.json().catch(() => ({ error: 'net' }));
+  if (r.status === 401 && j.error === 'login') { logout(); throw new Error('Phiên đăng nhập hết hạn, anh nhập lại PIN.'); }
+  if (!r.ok) { const e = new Error(j.error || 'Lỗi ' + r.status); e.data = j; throw e; }
+  return j;
+}
+function show(v) { $('vLogin').style.display = v === 'login' ? 'block' : 'none'; $('vList').style.display = v === 'list' ? 'block' : 'none'; $('bNew').style.display = v === 'list' ? 'flex' : 'none'; }
+function logout() { token = ''; localStorage.removeItem('zk_token'); show('login'); }
+
+$('bLogin').onclick = async () => {
+  const pin = $('pin').value.trim(); if (!pin) return;
+  $('loginMsg').className = 'msg'; $('loginMsg').textContent = 'Đang kiểm tra…';
+  try {
+    const j = await call('login', { pin }); token = j.token; localStorage.setItem('zk_token', token);
+    $('pin').value = ''; $('loginMsg').textContent = ''; show('list'); load();
+  } catch (e) {
+    const d = e.data || {}; $('loginMsg').className = 'msg err';
+    $('loginMsg').textContent = d.error === 'wrong_pin' ? 'Sai PIN. Còn ' + d.left + ' lần thử.' : d.error === 'locked' ? 'Nhập sai nhiều lần. Anh thử lại sau ' + Math.ceil(d.wait / 60) + ' phút.' : d.error === 'not_ready' ? 'Kho chưa sẵn sàng: anh mở app trên Mac một lần để kết nối kho.' : 'Không kết nối được. Anh kiểm tra mạng rồi thử lại.';
+  }
+};
+$('pin').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('bLogin').click(); });
+
+function ago(iso) { if (!iso) return ''; const s = (Date.now() - Date.parse(iso)) / 1000; if (s < 90) return 'vừa xong'; if (s < 3600) return Math.round(s / 60) + ' phút trước'; if (s < 86400) return Math.round(s / 3600) + ' giờ trước'; return Math.round(s / 86400) + ' ngày trước'; }
+async function load() {
+  try {
+    const j = await call('list');
+    const ps = j.posts || [];
+    $('sAll').textContent = ps.length; $('sWait').textContent = ps.filter((p) => p.status === 'ready').length;
+    const on = j.mac_seen && Date.now() - Date.parse(j.mac_seen) < 3 * 60e3;
+    $('macDot').className = on ? 'on' : ''; $('macTxt').textContent = on ? 'Mac đang mở, bài mới sẽ về trong vòng 1 phút' : j.mac_seen ? 'Mac kết nối lần cuối ' + ago(j.mac_seen) + '. Bài mới chờ đến khi Mac mở app.' : 'Chưa thấy Mac kết nối';
+    $('list').innerHTML = ps.length ? ps.map((p) => `
+      <div class="card post">
+        ${p.thumb ? `<img class="th" src="${esc(p.thumb)}" alt="">` : `<div class="th">Z</div>`}
+        <div class="pm">
+          <div class="pt">${esc(p.title || (p.body || '').split('\n')[0] || 'Bài không tên')}</div>
+          <div class="px">${esc(p.body)}</div>
+          <div class="tags">
+            ${p.status === 'ready' ? '<span class="tag wait">Chờ Mac nhận</span>' : '<span class="tag ok">Đã về Mac</span>'}
+            ${p.n_img ? `<span class="tag">${p.n_img} ảnh</span>` : ''}${p.n_vid ? `<span class="tag">${p.n_vid} video</span>` : ''}
+          </div>
+        </div>
+        <button class="del" data-id="${esc(p.id)}" data-t="${esc(p.title || 'bài này')}" aria-label="Xoá"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>`).join('') : '<div class="card empty">Kho chưa có bài. Bấm <b>Bài mới</b> để up bài đầu tiên.</div>';
+  } catch (e) { toast(e.message || 'Không tải được kho'); }
+}
+$('bRefresh').onclick = load;
+$('list').onclick = async (ev) => {
+  const b = ev.target.closest('.del'); if (!b) return;
+  if (!confirm('Xoá "' + b.dataset.t + '" khỏi kho?')) return;
+  try { const j = await call('delete', { id: b.dataset.id }); toast(j.pending ? 'Đã xoá. Mac sẽ xoá bài này khi mở app.' : 'Đã xoá'); load(); } catch (e) { toast(e.message); }
+};
+
+/* ---------- soạn bài ---------- */
+$('bNew').onclick = () => { $('vNew').classList.add('on'); document.body.style.overflow = 'hidden'; render(); };
+$('bClose').onclick = () => { if (busy) return; $('vNew').classList.remove('on'); document.body.style.overflow = ''; };
+$('file').onchange = () => { for (const f of $('file').files) files.push({ file: f, url: URL.createObjectURL(f) }); $('file').value = ''; render(); };
+function mb(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; }
+function render() {
+  const tot = files.reduce((a, f) => a + f.file.size, 0);
+  $('cnt').textContent = files.length ? '· ' + files.length + ' tệp, ' + mb(tot) : '';
+  $('grid').innerHTML = files.map((f, i) => `
+    <div class="cell">${f.file.type.startsWith('video') ? `<video src="${f.url}#t=0.1" muted playsinline preload="metadata"></video><span class="vid">Video</span>` : `<img src="${f.url}" alt="">`}
+      <span class="n">${i + 1}</span>
+      <div class="ctl">${i ? `<button data-m="${i}" data-d="-1">‹</button>` : ''}${i < files.length - 1 ? `<button data-m="${i}" data-d="1">›</button>` : ''}<button data-x="${i}">✕</button></div>
+    </div>`).join('') + `<button class="add" id="bAdd">+ Thêm<br>ảnh / video</button>`;
+  $('bAdd').onclick = () => $('file').click();
+}
+$('grid').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b || busy) return;
+  if (b.dataset.x !== undefined) { const [f] = files.splice(+b.dataset.x, 1); URL.revokeObjectURL(f.url); render(); }
+  if (b.dataset.m !== undefined) { const i = +b.dataset.m, j = i + +b.dataset.d; [files[i], files[j]] = [files[j], files[i]]; render(); }
+});
+
+async function thumbOf(f) {
+  if (!f) return null;
+  try {
+    let src;
+    if (f.file.type.startsWith('video')) {
+      src = document.createElement('video'); src.muted = true; src.playsInline = true; src.preload = 'auto'; src.src = f.url;
+      await new Promise((ok, no) => { src.onloadeddata = ok; src.onerror = no; setTimeout(no, 6000); });
+      src.currentTime = 0.1; await new Promise((ok) => { src.onseeked = ok; setTimeout(ok, 1500); });
+    } else { src = new Image(); src.src = f.url; await src.decode(); }
+    const w = src.videoWidth || src.naturalWidth, h = src.videoHeight || src.naturalHeight; const s = 240 / Math.min(w, h);
+    const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.72);
+  } catch { return null; }
+}
+function put(url, blob, onp) {
+  return new Promise((ok, no) => {
+    const x = new XMLHttpRequest(); x.open('PUT', url); x.setRequestHeader('content-type', blob.type || 'application/octet-stream'); x.setRequestHeader('x-upsert', 'true');
+    x.upload.onprogress = (e) => onp(e.loaded); x.onload = () => (x.status < 300 ? ok() : no(new Error('Up lỗi ' + x.status))); x.onerror = () => no(new Error('Mất mạng khi đang up')); x.send(blob);
+  });
+}
+$('bUp').onclick = async () => {
+  if (busy) return;
+  const title = $('title').value.trim(), body = $('body').value;
+  if (!body.trim() && !files.length) { toast('Anh nhập nội dung hoặc chọn ảnh/video'); return; }
+  busy = true; $('bUp').disabled = true; $('prog').style.display = 'block'; $('progBar').style.width = '0'; $('upMsg').className = 'msg';
+  const total = files.reduce((a, f) => a + f.file.size, 0) || 1; let done = 0;
+  try {
+    $('upMsg').textContent = 'Đang chuẩn bị…';
+    const thumb = await thumbOf(files[0]);
+    const j = await call('create', { title, body, thumb, files: files.map((f) => ({ name: f.file.name, type: f.file.type, size: f.file.size })) });
+    for (const u of j.uploads) {
+      const f = files[u.i].file;
+      for (let k = 0; k < u.urls.length; k++) {
+        const blob = f.slice(k * u.part, Math.min(f.size, (k + 1) * u.part), f.type);
+        $('upMsg').textContent = 'Đang up tệp ' + (u.i + 1) + '/' + files.length + (u.urls.length > 1 ? ' (phần ' + (k + 1) + '/' + u.urls.length + ')' : '') + '…';
+        let tries = 0;
+        for (;;) { try { await put(u.urls[k], blob, (l) => ($('progBar').style.width = Math.min(100, ((done + l) / total) * 100) + '%')); break; } catch (e) { if (++tries >= 3) throw e; await new Promise((r) => setTimeout(r, 1500)); } }
+        done += blob.size;
+      }
+    }
+    await call('commit', { id: j.id });
+    $('progBar').style.width = '100%'; $('upMsg').textContent = '';
+    files.forEach((f) => URL.revokeObjectURL(f.url)); files = []; $('title').value = ''; $('body').value = '';
+    busy = false; $('bClose').click(); toast('Đã lưu vào kho. Mac mở app sẽ tự nhận bài.'); load();
+  } catch (e) {
+    $('upMsg').className = 'msg err'; $('upMsg').textContent = (e.message || 'Lỗi') + '. Bài chưa lưu, anh bấm Lưu vào kho để thử lại.';
+  } finally { busy = false; $('bUp').disabled = false; setTimeout(() => ($('prog').style.display = 'none'), 600); }
+};
+window.addEventListener('beforeunload', (e) => { if (busy) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && token && !busy) load(); });
+
+if (token) { show('list'); load(); } else show('login');
+</script>
+</body>
+</html>
